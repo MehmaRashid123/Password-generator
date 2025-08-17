@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Random Password Generator</title>
+</head>
+<body>
+    <h1>Password Generator</h1>
+
+    <input type="checkbox" id="upper">uppercase <br>
+    <input type="checkbox" id="lower">lowercase <br>
+    <input type="checkbox" id="symbol">symbol (!@#$%^&*()_+") <br>
+    <input type="checkbox" id="number">number (0-9) <br>
+    <div id="message" style="color: red; display: none;">Please check at least one box</div>
+    <button onclick="generate()">Generate Password</button>
+    <p id="pass"></p>
+
+    <script>
+        const length = 8;
+        const lower = "abcdefghijklmnopqrstuvwxyz";
+        const upper = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+        const number = "0123456789";
+        const symbol = "!@#$%^&*()_+";
+        let check = "checked";
+
+       
+
+        function generate() {
+            var characters = ""
+            if (document.getElementById("upper").checked)
+            characters += upper
+
+            if (document.getElementById("lower").checked)
+            characters += lower
+
+            if (document.getElementById("number").checked)
+            characters += number
+
+            if (document.getElementById("symbol").checked)
+            characters += symbol
+            
+        
+    if (characters === "") {
+        document.getElementById("message").style.display = "block";
+        document.getElementById("pass").textContent = ""; 
+        return; 
+    } else {
+        document.getElementById("message").style.display = "none"; 
+    }
+
+            let password = "";
+        
+
+        for (let i = 0; i < length; i++) {
+            const randomIndex = Math.floor(Math.random() * characters.length);
+            password += characters[randomIndex];
+        }
+        
+        console.log(password);
+
+        document.getElementById("pass").textContent = password;
+        
+            
+        }
+        
+
+
+        
+    </script>
+</body>
+</html>
